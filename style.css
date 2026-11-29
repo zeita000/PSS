@@ -196,3 +196,135 @@ tfoot td {
     font-size: 1rem;
   }
 }
+
+/* --- ЛР5: раскладка страницы --- */
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Меню на Flexbox */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}
+
+.menu a:focus-visible {
+  outline: 3px solid #9a3412;
+  outline-offset: 2px;
+}
+
+/* Две колонки: основное содержимое и дополнительные сведения */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  width: min(calc(100% - 2rem), 70rem);
+  margin: 1rem auto;
+  padding-inline: 1rem;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+/* Сетка карточек */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Карточки и метка */
+.card {
+  position: relative;
+  padding: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+.card.featured {
+  padding-top: 3.5rem;
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: #173e68;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+}
+
+/* Обтекание изображения текстом в заметке */
+.story {
+  display: flow-root;
+}
+
+.story-image {
+  float: left;
+  width: min(40%, 12rem);
+  margin: 0 1rem 0.5rem 0;
+}
+
+/* Таблицы: горизонтальная прокрутка на узком экране */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Медиа не вылезает за пределы контейнера */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+audio, input, select, textarea {
+  max-width: 100%;
+}
+
+/* Дополнительные сведения */
+aside {
+  padding: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+}
+
+/* Адаптация: одна колонка на узком экране */
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .story-image {
+    float: none;
+    display: block;
+    width: min(100%, 20rem);
+    margin: 0 auto 1rem;
+  }
+}

@@ -13,7 +13,7 @@
     </header>
 
     <nav class="site-nav" aria-label="Разделы страницы">
-      <ul>
+      <ul class="menu">
         <li><a href="#goals">Цели проекта</a></li>
         <li><a href="#action">Участие в акции</a></li>
         <li><a href="#materials">Материалы и мероприятия</a></li>
@@ -26,208 +26,232 @@
     </nav>
 
     <main class="layout">
-      <section id="goals">
-        <h2>Цели проекта</h2>
-        <p>Проект <abbr title="Экологический проект">ЭП</abbr> «Чистый город» создан для того, чтобы сделать наш район чище и безопаснее. Мы хотим показать, что забота об экологии начинается с простых ежедневных привычек.</p>
-        <p><strong>Главная задача:</strong> сократить количество отходов, которые попадают на городскую свалку. Для этого мы учимся <em>осознанному потреблению</em> и раздельному сбору.</p>
-        <p><mark>Каждая сданная батарейка</mark> и пластиковая бутылка — это шаг к сохранению природы для будущих поколений.</p>
-        <p>В рамках проекта мы проводим лекции, мастер-классы и практические выезды. Присоединиться может <strong>любой житель города</strong>, независимо от возраста и опыта.</p>
+      <div class="main-column">
+        <section id="goals" class="story">
+          <h2>Цели проекта</h2>
+          <img class="story-image" src="images/eco_action.jpg" alt="Волонтёры сортируют вторсырьё на городской акции">
+          <p>Проект <abbr title="Экологический проект">ЭП</abbr> «Чистый город» создан для того, чтобы сделать наш район чище и безопаснее. Мы хотим показать, что забота об экологии начинается с простых ежедневных привычек.</p>
+          <p><strong>Главная задача:</strong> сократить количество отходов, которые попадают на городскую свалку. Для этого мы учимся <em>осознанному потреблению</em> и раздельному сбору.</p>
+          <p><mark>Каждая сданная батарейка</mark> и пластиковая бутылка — это шаг к сохранению природы для будущих поколений.</p>
+          <p>В рамках проекта мы проводим лекции, мастер-классы и практические выезды. Присоединиться может <strong>любой житель города</strong>, независимо от возраста и опыта.</p>
 
-        <figure>
-          <img src="images/eco_action.jpg" width="480" alt="Волонтёры сортируют вторсырьё на городской акции">
-          <figcaption>Участники акции «Чистый город» сортируют вторсырьё.</figcaption>
-        </figure>
+          <figure>
+            <img src="images/eco_action.jpg" width="480" alt="Волонтёры сортируют вторсырьё на городской акции">
+            <figcaption>Участники акции «Чистый город» сортируют вторсырьё.</figcaption>
+          </figure>
 
-        <a href="images/eco_action.jpg">
-          <img src="images/eco_action_preview.jpg" width="240" alt="Открыть полное изображение акции по сбору вторсырья">
-        </a>
-      </section>
+          <a href="images/eco_action.jpg">
+            <img src="images/eco_action_preview.jpg" width="240" alt="Открыть полное изображение акции по сбору вторсырья">
+          </a>
+        </section>
 
-      <section id="action">
-        <h2>Участие в акции</h2>
-        <p>Очередная городская акция по сбору вторсырья пройдёт в ближайшую субботу. Чтобы принять участие, достаточно прийти на пункт приёма и сдать подготовленные материалы.</p>
-        <h3>Виды вторсырья</h3>
-        <ul>
-          <li>Макулатура
-            <ul>
-              <li>Газеты и журналы</li>
-              <li>Картонные коробки</li>
-            </ul>
-          </li>
-          <li>Пластик: бутылки, флаконы, упаковка с маркировкой <code>PET</code></li>
-          <li>Стекло: банки и бутылки без крышек</li>
-          <li>Металл: алюминиевые банки, жестяные консервные банки</li>
-        </ul>
-        <h3>Порядок участия</h3>
-        <ol start="3" type="A">
-          <li>Отобрать дома материалы, подходящие для переработки.</li>
-          <li>Промыть и просушить тару, сплющить бутылки и коробки.</li>
-          <li>Прийти на пункт приёма с собранным вторсырьём.</li>
-          <li>Получить памятный значок и присоединиться к следующей встрече.</li>
-        </ol>
-        <h3>Полезные термины</h3>
-        <dl>
-          <dt>Вторсырьё</dt>
-          <dd>Материалы, которые можно переработать и использовать повторно.</dd>
-          <dt>Раздельный сбор</dt>
-          <dd>Сортировка отходов по видам материалов для последующей переработки.</dd>
-          <dt>Компостирование</dt>
-          <dd>Переработка органических отходов в удобрение.</dd>
-        </dl>
-        <p>Подробнее о переработке отходов можно узнать на сайте <a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программы ООН по окружающей среде</a>.</p>
-      </section>
-
-      <section id="materials">
-        <h2>Материалы и мероприятия</h2>
-        <table>
-          <caption>Принимаемые материалы и их переработка</caption>
-          <thead>
-            <tr>
-              <th scope="col">Материал</th>
-              <th scope="col">Примеры</th>
-              <th scope="col">Что получается после переработки</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Макулатура</th><td>Газеты, коробки</td><td>Новая бумага и картон</td></tr>
-            <tr><th scope="row">Пластик</th><td>Бутылки, флаконы</td><td>Волокно, упаковка</td></tr>
-            <tr><th scope="row">Стекло</th><td>Банки, бутылки</td><td>Новая стеклотара</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><th scope="row">Всего видов</th><td>3</td><td>—</td></tr>
-          </tfoot>
-        </table>
-
-        <table>
-          <caption>Мероприятия проекта по дням</caption>
-          <thead>
-            <tr>
-              <th rowspan="2" scope="col">День</th>
-              <th colspan="2" scope="col">Программа</th>
-            </tr>
-            <tr>
-              <th scope="col">Время</th>
-              <th scope="col">Событие</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Суббота</td><td>10:00</td><td>Сбор вторсырья</td></tr>
-            <tr><td>Воскресенье</td><td>12:00</td><td>Лекция о переработке</td></tr>
-            <tr><td>Понедельник</td><td>18:00</td><td>Мастер-класс по компосту</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="media">
-        <h2>Объявление об акции</h2>
-        <h3>Аудиообъявление</h3>
-        <audio controls preload="metadata">
-          <source src="media/a.m4a" type="audio/mpeg">
-          Ваш браузер не поддерживает элемент audio.
-        </audio>
-        <p><a href="media/a.m4a">Открыть аудиофайл</a></p>
-        <p>Текст аудио: В ботаническом саду прошла трудовая экологическая акция «Поможем ботаническому саду».</p>
-
-        <h3>Видеообъявление</h3>
-        <video controls width="480" preload="metadata" poster="images/eco_action.jpg">
-          <source src="media/vid1.mp4" type="video/mp4">
-          Ваш браузер не поддерживает элемент video.
-        </video>
-        <p><a href="https://www.youtube.com/watch?v=mcjLCc_C_C8">Открыть видеофайл</a></p>
-        <p>Описание видео: краткий ролик о том, как прошла акция по сборке и установке скворечников для птиц.</p>
-      </section>
-
-      <!-- Новый раздел с карточками акций -->
-      <section id="cards">
-        <h2>Акции проекта</h2>
-
-        <article class="card" data-kind="news">
-          <h3>Сбор вторсырья в ботаническом саду</h3>
-          <p>Приносите макулатуру, пластик и стекло — всё отправим на переработку.</p>
-          <div>
-            <p>Волонтёрам выдаются перчатки и мешки.</p>
-          </div>
-        </article>
-
-        <article class="card special">
-          <h3>Установка скворечников</h3>
-          <p>Совместно с школьниками мастерим и развешиваем домики для птиц.</p>
+        <section id="action">
+          <h2>Участие в акции</h2>
+          <p>Очередная городская акция по сбору вторсырья пройдёт в ближайшую субботу. Чтобы принять участие, достаточно прийти на пункт приёма и сдать подготовленные материалы.</p>
+          <h3>Виды вторсырья</h3>
           <ul>
-            <li>Подготовить материалы</li>
-            <li>Собрать скворечники</li>
-            <li>Развесить в парке</li>
+            <li>Макулатура
+              <ul>
+                <li>Газеты и журналы</li>
+                <li>Картонные коробки</li>
+              </ul>
+            </li>
+            <li>Пластик: бутылки, флаконы, упаковка с маркировкой <code>PET</code></li>
+            <li>Стекло: банки и бутылки без крышек</li>
+            <li>Металл: алюминиевые банки, жестяные консервные банки</li>
           </ul>
+          <h3>Порядок участия</h3>
+          <ol start="3" type="A">
+            <li>Отобрать дома материалы, подходящие для переработки.</li>
+            <li>Промыть и просушить тару, сплющить бутылки и коробки.</li>
+            <li>Прийти на пункт приёма с собранным вторсырьём.</li>
+            <li>Получить памятный значок и присоединиться к следующей встрече.</li>
+          </ol>
+          <h3>Полезные термины</h3>
+          <dl>
+            <dt>Вторсырьё</dt>
+            <dd>Материалы, которые можно переработать и использовать повторно.</dd>
+            <dt>Раздельный сбор</dt>
+            <dd>Сортировка отходов по видам материалов для последующей переработки.</dd>
+            <dt>Компостирование</dt>
+            <dd>Переработка органических отходов в удобрение.</dd>
+          </dl>
+          <p>Подробнее о переработке отходов можно узнать на сайте <a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программы ООН по окружающей среде</a>.</p>
+        </section>
+
+        <section id="materials">
+          <h2>Материалы и мероприятия</h2>
+          <div class="table-scroll">
+            <table>
+              <caption>Принимаемые материалы и их переработка</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Материал</th>
+                  <th scope="col">Примеры</th>
+                  <th scope="col">Что получается после переработки</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Макулатура</th><td>Газеты, коробки</td><td>Новая бумага и картон</td></tr>
+                <tr><th scope="row">Пластик</th><td>Бутылки, флаконы</td><td>Волокно, упаковка</td></tr>
+                <tr><th scope="row">Стекло</th><td>Банки, бутылки</td><td>Новая стеклотара</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Всего видов</th><td>3</td><td>—</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <caption>Мероприятия проекта по дням</caption>
+              <thead>
+                <tr>
+                  <th rowspan="2" scope="col">День</th>
+                  <th colspan="2" scope="col">Программа</th>
+                </tr>
+                <tr>
+                  <th scope="col">Время</th>
+                  <th scope="col">Событие</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Суббота</td><td>10:00</td><td>Сбор вторсырья</td></tr>
+                <tr><td>Воскресенье</td><td>12:00</td><td>Лекция о переработке</td></tr>
+                <tr><td>Понедельник</td><td>18:00</td><td>Мастер-класс по компосту</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="media">
+          <h2>Объявление об акции</h2>
+          <h3>Аудиообъявление</h3>
+          <audio controls preload="metadata">
+            <source src="media/a.m4a" type="audio/mpeg">
+            Ваш браузер не поддерживает элемент audio.
+          </audio>
+          <p><a href="media/a.m4a">Открыть аудиофайл</a></p>
+          <p>Текст аудио: В ботаническом саду прошла трудовая экологическая акция «Поможем ботаническому саду».</p>
+
+          <h3>Видеообъявление</h3>
+          <video controls width="480" preload="metadata" poster="images/eco_action.jpg">
+            <source src="media/vid1.mp4" type="video/mp4">
+            Ваш браузер не поддерживает элемент video.
+          </video>
+          <p><a href="https://www.youtube.com/watch?v=mcjLCc_C_C8">Открыть видеофайл</a></p>
+          <p>Описание видео: краткий ролик о том, как прошла акция по сборке и установке скворечников для птиц.</p>
+        </section>
+
+        <section id="cards">
+          <h2>Акции проекта</h2>
+          <div class="cards">
+            <article class="card featured" data-kind="news">
+              <span class="badge">Скоро</span>
+              <h3>Сбор вторсырья в ботаническом саду</h3>
+              <p>Приносите макулатуру, пластик и стекло — всё отправим на переработку.</p>
+              <div>
+                <p>Волонтёрам выдаются перчатки и мешки.</p>
+              </div>
+            </article>
+
+            <article class="card special">
+              <h3>Установка скворечников</h3>
+              <p>Совместно со школьниками мастерим и развешиваем домики для птиц.</p>
+              <ul>
+                <li>Подготовить материалы</li>
+                <li>Собрать скворечники</li>
+                <li>Развесить в парке</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Лекция о переработке</h3>
+              <p>Расскажем, как правильно сортировать отходы и что происходит с ними дальше.</p>
+            </article>
+
+            <article class="card">
+              <h3>Мастер-класс по компосту</h3>
+              <p>Научимся делать компост из органических отходов прямо во дворе.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="join">
+          <h2>Запись на участие</h2>
+          <p>Учебная форма. Заявки не сохраняются. Поля с ограничениями отмечены в подписях.</p>
+          <form action="result.html" method="get">
+            <fieldset>
+              <legend>Участник</legend>
+              <p>
+                <label for="person">Имя (от 2 до 40 символов)</label>
+                <input type="text" id="person" name="student" minlength="2" maxlength="40" placeholder="Например, Анна" required>
+              </p>
+              <p>
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" name="email" placeholder="student@example.org" required>
+              </p>
+              <p>
+                <label for="hours">Часов участия (от 1 до 8)</label>
+                <input type="number" id="hours" name="hours" min="1" max="8" step="1" value="1" required>
+              </p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Когда удобно участвовать</legend>
+              <input type="radio" id="weekdays" name="days" value="weekdays" checked>
+              <label for="weekdays">Будни</label>
+              <input type="radio" id="weekend" name="days" value="weekend">
+              <label for="weekend">Выходные</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Что взять с собой</legend>
+              <input type="checkbox" id="gloves" name="items" value="gloves">
+              <label for="gloves">Перчатки</label>
+              <input type="checkbox" id="memo" name="items" value="memo">
+              <label for="memo">Памятка</label>
+            </fieldset>
+
+            <p>
+              <label for="activity">Вид деятельности</label>
+              <select id="activity" name="activity" required>
+                <option value="" selected>Выберите деятельность</option>
+                <option value="collect">Сбор сырья</option>
+                <option value="clean">Уборка</option>
+                <option value="green">Озеленение</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="comment">Комментарий (до 200 символов)</label>
+              <textarea id="comment" name="comment" rows="4" cols="40" maxlength="200" placeholder="Напишите, чем хотите помочь"></textarea>
+            </p>
+
+            <button type="submit">Проверить и отправить</button>
+            <button type="reset">Вернуть начальные значения</button>
+          </form>
+        </section>
+
+        <article>
+          <h2>Объявление: экологический субботник</h2>
+          <p>В следующее воскресенье в 10:00 состоится городской субботник в парке «Курасовщина». Сбор участников — у главного входа. Перчатки и мешки для мусора выдаются на месте.</p>
         </article>
-      </section>
-
-      <section id="join">
-        <h2>Запись на участие</h2>
-        <p>Учебная форма. Заявки не сохраняются. Поля с ограничениями отмечены в подписях.</p>
-        <form action="result.html" method="get">
-          <fieldset>
-            <legend>Участник</legend>
-            <p>
-              <label for="person">Имя (от 2 до 40 символов)</label>
-              <input type="text" id="person" name="student" minlength="2" maxlength="40" placeholder="Например, Анна" required>
-            </p>
-            <p>
-              <label for="email">Электронная почта</label>
-              <input type="email" id="email" name="email" placeholder="student@example.org" required>
-            </p>
-            <p>
-              <label for="hours">Часов участия (от 1 до 8)</label>
-              <input type="number" id="hours" name="hours" min="1" max="8" step="1" value="1" required>
-            </p>
-          </fieldset>
-
-          <fieldset>
-            <legend>Когда удобно участвовать</legend>
-            <input type="radio" id="weekdays" name="days" value="weekdays" checked>
-            <label for="weekdays">Будни</label>
-            <input type="radio" id="weekend" name="days" value="weekend">
-            <label for="weekend">Выходные</label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Что взять с собой</legend>
-            <input type="checkbox" id="gloves" name="items" value="gloves">
-            <label for="gloves">Перчатки</label>
-            <input type="checkbox" id="memo" name="items" value="memo">
-            <label for="memo">Памятка</label>
-          </fieldset>
-
-          <p>
-            <label for="activity">Вид деятельности</label>
-            <select id="activity" name="activity" required>
-              <option value="" selected>Выберите деятельность</option>
-              <option value="collect">Сбор сырья</option>
-              <option value="clean">Уборка</option>
-              <option value="green">Озеленение</option>
-            </select>
-          </p>
-
-          <p>
-            <label for="comment">Комментарий (до 200 символов)</label>
-            <textarea id="comment" name="comment" rows="4" cols="40" maxlength="200" placeholder="Напишите, чем хотите помочь"></textarea>
-          </p>
-
-          <button type="submit">Проверить и отправить</button>
-          <button type="reset">Вернуть начальные значения</button>
-        </form>
-      </section>
-
-      <article>
-        <h2>Объявление: экологический субботник</h2>
-        <p>В следующее воскресенье в 10:00 состоится городской субботник в парке «Курасовщина». Сбор участников — у главного входа. Перчатки и мешки для мусора выдаются на месте.</p>
-      </article>
+      </div>
 
       <aside>
-        <h2>Совет начинающему</h2>
-        <p>Начните с малого: выделите дома одну коробку для макулатуры и одну ёмкость для пластика. Через неделю вы удивитесь, сколько полезного можно отправить на переработку.</p>
+        <h2>Пункты сбора</h2>
+        <p>Ближайшие точки приёма вторсырья в вашем районе:</p>
+        <ul>
+          <li>Ботанический сад — суббота, 10:00–14:00</li>
+          <li>Парк «Курасовщина» — воскресенье, 10:00–13:00</li>
+          <li>Школа № 5 — по будням, 15:00–18:00</li>
+        </ul>
+        <p>Совет: складывайте макулатуру в одну коробку, а пластик — в отдельный пакет. Так сортировка займёт меньше времени.</p>
       </aside>
     </main>
 
-    <footer id="contacts">
+    <footer id="contacts" class="site-footer">
       <p>Сведения об авторе учебной страницы: студент группы 87ТП Зуборевич Иван.</p>
       <p><small>Страница создана в рамках лабораторной работы по ПСС Internet.</small></p>
       <p><a href="#top">В начало страницы</a></p>
