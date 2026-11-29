@@ -24,16 +24,16 @@
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
     </nav>
-
+<!-- ЗАМЕНИТЬ КАРТИНКУ -->
     <main class="layout">
-      <!-- Главное изображение: на широком экране — широкий кадр, на узком — компактный -->
       <picture class="hero">
-        <source media="(min-width: 40em)" srcset="images/hero-wide.jpg" width="1440" height="630">
-        <img src="images/hero-narrow.jpg" width="640" height="480" alt="Участники экологической акции «Чистый город»">
+        <source media="(min-width: 40em)" srcset="images/eco_action.jpg" width="1440" height="630">
+        <img src="images/eco_action.jpg" width="640" height="480" alt="Участники экологической акции «Чистый город»">
       </picture>
 
       <div class="main-column">
-        <section id="goals" class="story">
+        <!-- Вводный блок: однократное появление -->
+        <section id="goals" class="story intro-effect">
           <h2>Цели проекта</h2>
           <img class="story-image" src="images/eco_action.jpg" alt="Волонтёры сортируют вторсырьё на городской акции">
           <p>Проект <abbr title="Экологический проект">ЭП</abbr> «Чистый город» создан для того, чтобы сделать наш район чище и безопаснее. Мы хотим показать, что забота об экологии начинается с простых ежедневных привычек.</p>
@@ -46,7 +46,8 @@
             <figcaption>Участники акции «Чистый город» сортируют вторсырьё.</figcaption>
           </figure>
 
-          <a href="images/eco_action.jpg">
+          <!-- Графическая ссылка с фильтром -->
+          <a class="photo-effect" href="images/eco_action.jpg">
             <img src="images/eco_action_preview.jpg" width="240" alt="Открыть полное изображение акции по сбору вторсырья">
           </a>
         </section>
@@ -152,16 +153,17 @@
         <section id="cards">
           <h2>Акции проекта</h2>
           <div class="cards">
-            <article class="card featured" data-kind="news">
+            <article class="card effect-card featured" data-kind="news">
               <span class="badge">Скоро</span>
               <h3>Сбор вторсырья в ботаническом саду</h3>
               <p>Приносите макулатуру, пластик и стекло — всё отправим на переработку.</p>
               <div>
                 <p>Волонтёрам выдаются перчатки и мешки.</p>
               </div>
+              <p><a href="#join">Подробнее и записаться</a></p>
             </article>
 
-            <article class="card special">
+            <article class="card effect-card special">
               <h3>Установка скворечников</h3>
               <p>Совместно со школьниками мастерим и развешиваем домики для птиц.</p>
               <ul>
@@ -169,17 +171,30 @@
                 <li>Собрать скворечники</li>
                 <li>Развесить в парке</li>
               </ul>
+              <p><a href="#join">Присоединиться</a></p>
             </article>
 
-            <article class="card">
+            <article class="card effect-card special">
               <h3>Лекция о переработке</h3>
               <p>Расскажем, как правильно сортировать отходы и что происходит с ними дальше.</p>
             </article>
 
-            <article class="card">
+            <article class="card effect-card special">
               <h3>Мастер-класс по компосту</h3>
               <p>Научимся делать компост из органических отходов прямо во дворе.</p>
             </article>
+          </div>
+        </section>
+
+        <!-- Декоративный блок с анимацией и паузой -->
+        <section class="motion-section">
+          <h2>Жизнь проекта</h2>
+          <p>Декоративный элемент оформления раздела.</p>
+          <input class="pause-motion" type="checkbox" id="pause-motion">
+          <label for="pause-motion">Приостановить анимацию</label>
+          <div class="motion-demo">
+            <span class="motion-mark" aria-hidden="true"></span>
+            <p>Присоединяйтесь к акциям проекта «Чистый город».</p>
           </div>
         </section>
 

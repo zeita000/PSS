@@ -399,3 +399,119 @@ h3 {
     font-size: 1rem;
   }
 }
+
+/* =========================================
+   ЛР7: визуальные эффекты и анимации
+   ========================================= */
+
+/* --- Статические эффекты: тень, градиент, скругление --- */
+.effect-card {
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #ffffff, #dcfce7);
+  box-shadow: 0 6px 16px 0 rgb(15 23 42 / 0.15);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+/* --- Переход карточки при наведении и фокусе внутри --- */
+.effect-card:hover,
+.effect-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px 0 rgb(15 23 42 / 0.22);
+}
+
+/* Ссылка внутри карточки остаётся видимой при фокусе */
+.effect-card a:focus-visible {
+  outline: 3px solid #9a3412;
+  outline-offset: 2px;
+}
+
+/* --- Фильтр изображения графической ссылки --- */
+.photo-effect img {
+  filter: grayscale(0.7);
+  transition: filter 250ms ease;
+}
+
+.photo-effect:focus-visible img {
+  filter: grayscale(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo-effect:hover img {
+    filter: grayscale(0);
+  }
+}
+
+/* --- Однократное появление вводного блока --- */
+.intro-effect {
+  opacity: 1;
+  transform: none;
+  animation: intro-in 600ms ease-out 1 both;
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Декоративный блок с паузой --- */
+.motion-section {
+  margin-block: 1.5rem;
+}
+
+.motion-demo {
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.motion-mark {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.35rem;
+  background: #173e68;
+  transform: none;
+  animation: marker-move 2s ease-in-out 3;
+}
+
+@keyframes marker-move {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(3rem) scale(1.15);
+  }
+}
+
+/* Пауза через чекбокс: чекбокс стоит перед .motion-demo */
+.pause-motion:checked ~ .motion-demo .motion-mark {
+  animation-play-state: paused;
+}
+
+.pause-motion:focus-visible {
+  outline: 3px solid #9a3412;
+  outline-offset: 3px;
+}
+
+/* --- Уменьшение движения: отключаем декоративные эффекты --- */
+@media (prefers-reduced-motion: reduce) {
+  .intro-effect,
+  .motion-mark {
+    animation: none;
+  }
+
+  .effect-card,
+  .photo-effect img {
+    transition: none;
+  }
+
+  .effect-card:hover,
+  .effect-card:focus-within {
+    transform: none;
+  }
+}
