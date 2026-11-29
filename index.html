@@ -12,6 +12,7 @@
     <script src="js/lab13.js" defer></script>
     <script src="js/lab14.js" defer></script>
     <script src="js/lab15.js" defer></script>
+    <script src="js/lab16.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -34,6 +35,7 @@
         <li><a href="#functions13">Функции</a></li>
         <li><a href="#objects14">Объекты</a></li>
         <li><a href="#classes15">Классы</a></li>
+        <li><a href="#async16">Асинхронность</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -394,7 +396,6 @@
           <p id="meta14"></p>
         </section>
 
-        <!-- ЛР15: классы и наследование -->
         <section id="classes15">
           <h2>Классы акций</h2>
           <p>Базовый класс — экологическая акция, наследник — уборка территории с указанием участка.</p>
@@ -403,6 +404,38 @@
 
           <h3>Описания объектов</h3>
           <pre id="classes15-output"></pre>
+        </section>
+
+        <!-- ЛР16: отложенные и асинхронные вычисления -->
+        <section id="async16">
+          <h2>Асинхронные действия</h2>
+
+          <h3>Отложенное напоминание об участии</h3>
+          <div class="form-grid">
+            <div class="field">
+              <button id="remind16" type="button">Напомнить через 3 секунды</button>
+            </div>
+            <div class="field">
+              <button id="cancelRemind16" type="button">Отменить напоминание</button>
+            </div>
+          </div>
+          <p id="reminder16" aria-live="polite"></p>
+
+          <h3>Загрузка списка акций</h3>
+          <div class="form-grid">
+            <div class="field">
+              <button id="load16" type="button">Загрузить список</button>
+            </div>
+            <div class="field">
+              <input type="checkbox" id="fail16">
+              <label for="fail16">Имитировать ошибку</label>
+            </div>
+          </div>
+          <p id="status16" role="status"></p>
+
+          <h3>Сравнение способов ожидания</h3>
+          <button id="compare16" type="button">Сравнить последовательно и Promise.all</button>
+          <pre id="compare-output16" aria-live="polite"></pre>
         </section>
 
         <section class="motion-section">
