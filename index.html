@@ -17,6 +17,7 @@
         <li><a href="#action">Участие в акции</a></li>
         <li><a href="#materials">Материалы и мероприятия</a></li>
         <li><a href="#media">Объявление об акции</a></li>
+        <li><a href="#join">Запись на участие</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -123,7 +124,7 @@
           Ваш браузер не поддерживает элемент audio.
         </audio>
         <p><a href="media/a.m4a">Открыть аудиофайл</a></p>
-        <p>Текст аудио: В ботаничесском саду прошла трудовая экологическая акция "поможем ботаническому саду"</p>
+        <p>Текст аудио: В ботаническом саду прошла трудовая экологическая акция «Поможем ботаническому саду».</p>
 
         <h3>Видеообъявление</h3>
         <video controls width="480" preload="metadata" poster="images/eco_action.jpg">
@@ -131,7 +132,64 @@
           Ваш браузер не поддерживает элемент video.
         </video>
         <p><a href="https://www.youtube.com/watch?v=mcjLCc_C_C8">Открыть видеофайл</a></p>
-        <p>Описание видео: краткий ролик о том, как прощла акция по оборке и установке скворечников для птиц.</p>
+        <p>Описание видео: краткий ролик о том, как прошла акция по сборке и установке скворечников для птиц.</p>
+      </section>
+
+      <!-- Форма записи на участие в проекте -->
+      <section id="join">
+        <h2>Запись на участие</h2>
+        <p>Учебная форма. Заявки не сохраняются. Поля с ограничениями отмечены в подписях.</p>
+        <form action="result.html" method="get">
+          <fieldset>
+            <legend>Участник</legend>
+            <p>
+              <label for="person">Имя (от 2 до 40 символов)</label>
+              <input type="text" id="person" name="student" minlength="2" maxlength="40" placeholder="Например, Анна" required>
+            </p>
+            <p>
+              <label for="email">Электронная почта</label>
+              <input type="email" id="email" name="email" placeholder="student@example.org" required>
+            </p>
+            <p>
+              <label for="hours">Часов участия (от 1 до 8)</label>
+              <input type="number" id="hours" name="hours" min="1" max="8" step="1" value="1" required>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Когда удобно участвовать</legend>
+            <input type="radio" id="weekdays" name="days" value="weekdays" checked>
+            <label for="weekdays">Будни</label>
+            <input type="radio" id="weekend" name="days" value="weekend">
+            <label for="weekend">Выходные</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Что взять с собой</legend>
+            <input type="checkbox" id="gloves" name="items" value="gloves">
+            <label for="gloves">Перчатки</label>
+            <input type="checkbox" id="memo" name="items" value="memo">
+            <label for="memo">Памятка</label>
+          </fieldset>
+
+          <p>
+            <label for="activity">Вид деятельности</label>
+            <select id="activity" name="activity" required>
+              <option value="" selected>Выберите деятельность</option>
+              <option value="collect">Сбор сырья</option>
+              <option value="clean">Уборка</option>
+              <option value="green">Озеленение</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="comment">Комментарий (до 200 символов)</label>
+            <textarea id="comment" name="comment" rows="4" cols="40" maxlength="200" placeholder="Напишите, чем хотите помочь"></textarea>
+          </p>
+
+          <button type="submit">Проверить и отправить</button>
+          <button type="reset">Вернуть начальные значения</button>
+        </form>
       </section>
 
       <article>
