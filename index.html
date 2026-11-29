@@ -9,6 +9,7 @@
     <script src="js/lab10.js" defer></script>
     <script src="js/lab11.js" defer></script>
     <script src="js/lab12.js" defer></script>
+    <script src="js/lab13.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -28,6 +29,7 @@
         <li><a href="#calc10">Расчёт сбора</a></li>
         <li><a href="#types11">Типы данных</a></li>
         <li><a href="#arrays12">Массив акций</a></li>
+        <li><a href="#functions13">Функции</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -299,7 +301,6 @@
           <p id="placeName11" aria-live="polite"></p>
         </section>
 
-        <!-- ЛР12: массив акций с добавлением, удалением, поиском и сортировкой -->
         <section id="arrays12">
           <h2>Массив акций</h2>
 
@@ -334,6 +335,30 @@
 
           <h3>Сводка по собранному материалу</h3>
           <p id="summary12"></p>
+        </section>
+
+        <!-- ЛР13: переработка сценария с функциями и счётчиком -->
+        <section id="functions13">
+          <h2>Расчёт с функциями</h2>
+          <p>Число групп умножаем на план сбора. План по умолчанию — 10 кг.</p>
+
+          <form id="form13">
+            <div class="form-grid">
+              <div class="field">
+                <label for="count13">Число групп, от 1 до 10</label>
+                <input type="number" id="count13" min="1" max="10" step="1" required>
+              </div>
+              <div class="field">
+                <label for="plan13">План сбора на группу, кг (необязательно)</label>
+                <input type="number" id="plan13" min="1" max="100" step="1" placeholder="10">
+              </div>
+            </div>
+
+            <button type="submit">Рассчитать</button>
+          </form>
+
+          <p id="result13" aria-live="polite"></p>
+          <p id="counter13" aria-live="polite"></p>
         </section>
 
         <section class="motion-section">
