@@ -26,6 +26,12 @@
     </nav>
 
     <main class="layout">
+      <!-- Главное изображение: на широком экране — широкий кадр, на узком — компактный -->
+      <picture class="hero">
+        <source media="(min-width: 40em)" srcset="images/hero-wide.jpg" width="1440" height="630">
+        <img src="images/hero-narrow.jpg" width="640" height="480" alt="Участники экологической акции «Чистый город»">
+      </picture>
+
       <div class="main-column">
         <section id="goals" class="story">
           <h2>Цели проекта</h2>
@@ -81,7 +87,7 @@
 
         <section id="materials">
           <h2>Материалы и мероприятия</h2>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Принимаемые материалы и их переработка">
             <table>
               <caption>Принимаемые материалы и их переработка</caption>
               <thead>
@@ -102,7 +108,7 @@
             </table>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Мероприятия проекта по дням">
             <table>
               <caption>Мероприятия проекта по дням</caption>
               <thead>
@@ -183,37 +189,47 @@
           <form action="result.html" method="get">
             <fieldset>
               <legend>Участник</legend>
-              <p>
-                <label for="person">Имя (от 2 до 40 символов)</label>
-                <input type="text" id="person" name="student" minlength="2" maxlength="40" placeholder="Например, Анна" required>
-              </p>
-              <p>
-                <label for="email">Электронная почта</label>
-                <input type="email" id="email" name="email" placeholder="student@example.org" required>
-              </p>
-              <p>
-                <label for="hours">Часов участия (от 1 до 8)</label>
-                <input type="number" id="hours" name="hours" min="1" max="8" step="1" value="1" required>
-              </p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="person">Имя (от 2 до 40 символов)</label>
+                  <input type="text" id="person" name="student" minlength="2" maxlength="40" placeholder="Например, Анна" required>
+                </div>
+                <div class="field">
+                  <label for="email">Электронная почта</label>
+                  <input type="email" id="email" name="email" placeholder="student@example.org" required>
+                </div>
+                <div class="field">
+                  <label for="hours">Часов участия (от 1 до 8)</label>
+                  <input type="number" id="hours" name="hours" min="1" max="8" step="1" value="1" required>
+                </div>
+              </div>
             </fieldset>
 
             <fieldset>
               <legend>Когда удобно участвовать</legend>
-              <input type="radio" id="weekdays" name="days" value="weekdays" checked>
-              <label for="weekdays">Будни</label>
-              <input type="radio" id="weekend" name="days" value="weekend">
-              <label for="weekend">Выходные</label>
+              <div class="field">
+                <input type="radio" id="weekdays" name="days" value="weekdays" checked>
+                <label for="weekdays">Будни</label>
+              </div>
+              <div class="field">
+                <input type="radio" id="weekend" name="days" value="weekend">
+                <label for="weekend">Выходные</label>
+              </div>
             </fieldset>
 
             <fieldset>
               <legend>Что взять с собой</legend>
-              <input type="checkbox" id="gloves" name="items" value="gloves">
-              <label for="gloves">Перчатки</label>
-              <input type="checkbox" id="memo" name="items" value="memo">
-              <label for="memo">Памятка</label>
+              <div class="field">
+                <input type="checkbox" id="gloves" name="items" value="gloves">
+                <label for="gloves">Перчатки</label>
+              </div>
+              <div class="field">
+                <input type="checkbox" id="memo" name="items" value="memo">
+                <label for="memo">Памятка</label>
+              </div>
             </fieldset>
 
-            <p>
+            <div class="field">
               <label for="activity">Вид деятельности</label>
               <select id="activity" name="activity" required>
                 <option value="" selected>Выберите деятельность</option>
@@ -221,12 +237,12 @@
                 <option value="clean">Уборка</option>
                 <option value="green">Озеленение</option>
               </select>
-            </p>
+            </div>
 
-            <p>
+            <div class="field field-wide">
               <label for="comment">Комментарий (до 200 символов)</label>
               <textarea id="comment" name="comment" rows="4" cols="40" maxlength="200" placeholder="Напишите, чем хотите помочь"></textarea>
-            </p>
+            </div>
 
             <button type="submit">Проверить и отправить</button>
             <button type="reset">Вернуть начальные значения</button>

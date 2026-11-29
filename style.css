@@ -1,18 +1,22 @@
-/* Общие настройки и переменные */
+/* =========================================
+   Экологический проект «Чистый город»
+   style.css — ЛР4 + ЛР5 + ЛР6 (mobile-first)
+   ========================================= */
+
+/* --- Переменные --- */
 :root {
-  --accent: #15803d;          /* зелёный акцент проекта */
+  --accent: #15803d;
   --accent-dark: #166534;
   --surface: #f0fdf4;
   --space: 1rem;
   --radius: 0.5rem;
 }
 
-/* Сброс блочной модели */
+/* --- Базовая модель --- */
 * {
   box-sizing: border-box;
 }
 
-/* Базовое оформление страницы */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -21,9 +25,9 @@ body {
   background-color: var(--surface);
 }
 
-/* Шапка и подвал */
+/* --- Шапка и подвал --- */
 .site-header,
-footer {
+.site-footer {
   padding: clamp(1rem, 2vw, 2rem);
   text-align: center;
   background-color: #dcfce7;
@@ -39,7 +43,7 @@ h3 {
   color: var(--accent);
 }
 
-/* Ссылки: состояние наведения и фокуса */
+/* --- Ссылки --- */
 a {
   color: var(--accent);
 }
@@ -53,77 +57,172 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Основная область: ограничение ширины через min() и calc() */
+/* =========================================
+   РАСКЛАДКА (mobile-first)
+   ========================================= */
+
+/* Контейнер страницы */
 .layout {
-  width: min(calc(100% - 2 * var(--space)), 60rem);
-  margin: 0 auto;
-  padding: var(--space) 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  margin-block: 1rem;
 }
 
-/* Карточки акций */
+.layout > * {
+  min-width: 0;
+}
+
+/* Главное изображение */
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* --- Меню --- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}
+
+.menu a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #9a3412;
+  outline-offset: 2px;
+}
+
+/* --- Карточки --- */
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.cards > * {
+  min-width: 0;
+}
+
 .card {
-  margin: var(--space) 0;
-  padding: max(1rem, 2vw);
-  border: 2px solid var(--accent);
+  position: relative;
+  padding: 1rem;
+  border: 1px solid #94a3b8;
   border-radius: var(--radius);
   background-color: #ffffff;
 }
 
-/* Локальный синий акцент у особой карточки */
-.card.special {
-  --accent: #1d4ed8;
+/* На узком экране метка — обычный поток */
+.badge {
+  position: static;
+  display: inline-block;
+  background: #173e68;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Абзацы внутри карточки — потомки */
-.card p {
-  margin-top: 0.5rem;
+.featured {
+  padding-top: 1rem;
 }
 
-/* Только прямые абзацы карточки — полужирные */
-.card > p {
-  font-weight: bold;
+/* --- Заметка с изображением --- */
+.story {
+  display: flow-root;
 }
 
-/* Карточка с атрибутом data-kind="news" — толстая левая граница */
-[data-kind="news"] {
-  border-left-width: 6px;
+.story-image {
+  float: none;
+  display: block;
+  width: min(100%, 20rem);
+  margin: 0 auto 1rem;
 }
 
-/* Заголовок + следующий абзац */
-h3 + p {
-  font-style: italic;
+/* =========================================
+   ФОРМА
+   ========================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
 }
 
-/* Первый пункт списка */
-li:first-child {
-  font-weight: bold;
-}
-
-/* Псевдоэлемент для заметки */
-.note::before {
-  content: "Важно: ";
-  font-weight: bold;
-}
-
-/* Абзац с id */
-#intro {
-  font-size: 1.125rem;
-}
-
-/* Навигация */
-.site-nav ul {
+.field {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
-.site-nav a {
-  text-decoration: none;
+.field-wide {
+  grid-column: 1 / -1;
 }
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  border: 1px solid #d1fae5;
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+legend {
+  font-weight: bold;
+  color: var(--accent-dark);
+  padding-inline: 0.25rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  color: var(--accent-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #dcfce7;
+}
+
+/* =========================================
+   ТАБЛИЦЫ
+   ========================================= */
+
 table {
   width: 100%;
   max-width: 100%;
@@ -185,146 +284,118 @@ tfoot td {
   border-bottom: none;
 }
 
-/* На узких экранах таблица не ломает верстку */
+/* Прокрутка только внутри таблицы */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #9a3412;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   МЕДИА И ТЕКСТ
+   ========================================= */
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+audio,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+p,
+a,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   АДАПТИВНЫЕ СОСТОЯНИЯ
+   ========================================= */
+
+/* Состояние 2: от 40em */
+@media (min-width: 40em) {
+  .menu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-image {
+    float: left;
+    width: min(40%, 12rem);
+    margin: 0 1rem 0.5rem 0;
+  }
+}
+
+/* Состояние 3: от 64em */
+@media (min-width: 64em) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   ВОЗМОЖНОСТИ ВВОДА
+   ========================================= */
+
+/* Наведение только для точного указателя */
+@media (hover: hover) and (pointer: fine) {
+  .menu a:hover {
+    text-decoration: underline solid 0.15em;
+  }
+}
+
+/* Удобные размеры для сенсорного ввода */
+@media (pointer: coarse) {
+  .menu a,
+  button {
+    min-height: 3rem;
+  }
+}
+
+/* =========================================
+   МЕЛКИЕ ЭКРАНЫ
+   ========================================= */
+
 @media (max-width: 600px) {
   th,
   td {
     padding: 0.5rem 0.6rem;
     font-size: 0.9rem;
   }
+
   caption {
     font-size: 1rem;
-  }
-}
-
-/* --- ЛР5: раскладка страницы --- */
-body {
-  margin: 0;
-  line-height: 1.5;
-}
-
-/* Меню на Flexbox */
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menu a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  text-decoration: none;
-}
-
-.menu a:focus-visible {
-  outline: 3px solid #9a3412;
-  outline-offset: 2px;
-}
-
-/* Две колонки: основное содержимое и дополнительные сведения */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-  width: min(calc(100% - 2rem), 70rem);
-  margin: 1rem auto;
-  padding-inline: 1rem;
-}
-
-.layout > * {
-  min-width: 0;
-}
-
-/* Сетка карточек */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-/* Карточки и метка */
-.card {
-  position: relative;
-  padding: 1rem;
-  border: 1px solid #94a3b8;
-  border-radius: 0.5rem;
-  background-color: #ffffff;
-}
-
-.card.featured {
-  padding-top: 3.5rem;
-}
-
-.badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  background: #173e68;
-  color: #ffffff;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
-  font-size: 0.85rem;
-}
-
-/* Обтекание изображения текстом в заметке */
-.story {
-  display: flow-root;
-}
-
-.story-image {
-  float: left;
-  width: min(40%, 12rem);
-  margin: 0 1rem 0.5rem 0;
-}
-
-/* Таблицы: горизонтальная прокрутка на узком экране */
-.table-scroll {
-  overflow-x: auto;
-}
-
-/* Медиа не вылезает за пределы контейнера */
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-audio, input, select, textarea {
-  max-width: 100%;
-}
-
-/* Дополнительные сведения */
-aside {
-  padding: 1rem;
-  border: 1px solid #94a3b8;
-  border-radius: 0.5rem;
-  background-color: #f8fafc;
-}
-
-/* Адаптация: одна колонка на узком экране */
-@media (max-width: 48rem) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .menu {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .story-image {
-    float: none;
-    display: block;
-    width: min(100%, 20rem);
-    margin: 0 auto 1rem;
   }
 }
