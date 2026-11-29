@@ -10,6 +10,7 @@
     <script src="js/lab11.js" defer></script>
     <script src="js/lab12.js" defer></script>
     <script src="js/lab13.js" defer></script>
+    <script src="js/lab14.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -30,6 +31,7 @@
         <li><a href="#types11">Типы данных</a></li>
         <li><a href="#arrays12">Массив акций</a></li>
         <li><a href="#functions13">Функции</a></li>
+        <li><a href="#objects14">Объекты</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -152,7 +154,7 @@
           <h3>Видеообъявление</h3>
           <video controls width="480" preload="metadata" poster="images/eco_action.jpg">
             <source src="media/vid1.mp4" type="video/mp4">
-            Ваш браузер не поддерживает элемент video.
+            Ваш браузер не поддерживает элемент видео.
           </video>
           <p><a href="https://www.youtube.com/watch?v=mcjLCc_C_C8">Открыть видеофайл</a></p>
           <p>Описание видео: краткий ролик о том, как прошла акция по сборке и установке скворечников для птиц.</p>
@@ -337,7 +339,6 @@
           <p id="summary12"></p>
         </section>
 
-        <!-- ЛР13: переработка сценария с функциями и счётчиком -->
         <section id="functions13">
           <h2>Расчёт с функциями</h2>
           <p>Число групп умножаем на план сбора. План по умолчанию — 10 кг.</p>
@@ -359,6 +360,37 @@
 
           <p id="result13" aria-live="polite"></p>
           <p id="counter13" aria-live="polite"></p>
+        </section>
+
+        <!-- ЛР14: объекты акций с методами и изменяемым ресурсом -->
+        <section id="objects14">
+          <h2>Акции как объекты</h2>
+          <p>У каждой акции есть свободные места. Забронируйте место или измените название.</p>
+
+          <div id="cards14" class="cards"></div>
+
+          <h3>Редактирование акции</h3>
+          <form id="form14">
+            <div class="form-grid">
+              <div class="field">
+                <label for="select14">Акция</label>
+                <select id="select14"></select>
+              </div>
+              <div class="field">
+                <label for="newTitle14">Новое название</label>
+                <input type="text" id="newTitle14" maxlength="60">
+              </div>
+            </div>
+            <button type="submit">Сохранить название</button>
+          </form>
+
+          <p id="message14" aria-live="polite"></p>
+
+          <h3>Характеристики выбранной акции</h3>
+          <p id="entries14"></p>
+
+          <h3>Служебные сведения</h3>
+          <p id="meta14"></p>
         </section>
 
         <section class="motion-section">
