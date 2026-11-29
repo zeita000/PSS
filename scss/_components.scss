@@ -75,3 +75,9 @@
     filter: grayscale(0);
   }
 }
+
+// Подсветка ближайшей акции по кнопке (ЛР9) npm run build
+.card.highlighted {
+  border-color: tokens.$focus;
+  box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.25), 0 12px 24px 0 rgb(15 23 42 / 0.22);
+}

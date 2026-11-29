@@ -121,3 +121,17 @@ panel применён минимум к двум компонентам: .card 
 _motion.scss сохраняет переходы, @keyframes, паузу и prefers-reduced-motion.
 
 Готовый CSS собирается через npx sass; HTML подключает style.css.
+
+# 9.Коротко, что добавлено:
+
+Кнопка #toggle9 с aria-expanded и aria-controls раскрывает и скрывает #help9 по click.
+
+Поле #name9 по input выводит предпросмотр в #preview9.
+
+select#place9 по change выводит выбранную площадку в #place-preview9.
+
+Форма #form9 по submit отменяет перезагрузку через preventDefault(), убирает пробелы trim(), проверяет имя и площадку и выводит сообщение в #message9 через textContent.
+
+Кнопка #highlight9 по click переключает класс highlighted у #card-highlight; в SCSS добавлен стиль для этого класса.
+
+Скрипт подключён в head с defer; onclick в HTML не используется.

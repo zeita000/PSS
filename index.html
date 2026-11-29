@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Экологический проект «Чистый город»</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/lab09.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -20,11 +21,12 @@
         <li><a href="#media">Объявление об акции</a></li>
         <li><a href="#join">Запись на участие</a></li>
         <li><a href="#cards">Акции проекта</a></li>
+        <li><a href="#interactive">Интерактив</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
     </nav>
-<!-- ЗАМЕНИТЬ КАРТИНКУ -->
+
     <main class="layout">
       <picture class="hero">
         <source media="(min-width: 40em)" srcset="images/eco_action.jpg" width="1440" height="630">
@@ -32,7 +34,6 @@
       </picture>
 
       <div class="main-column">
-        <!-- Вводный блок: однократное появление -->
         <section id="goals" class="story intro-effect">
           <h2>Цели проекта</h2>
           <img class="story-image" src="images/eco_action.jpg" alt="Волонтёры сортируют вторсырьё на городской акции">
@@ -46,7 +47,6 @@
             <figcaption>Участники акции «Чистый город» сортируют вторсырьё.</figcaption>
           </figure>
 
-          <!-- Графическая ссылка с фильтром -->
           <a class="photo-effect" href="images/eco_action.jpg">
             <img src="images/eco_action_preview.jpg" width="240" alt="Открыть полное изображение акции по сбору вторсырья">
           </a>
@@ -153,7 +153,7 @@
         <section id="cards">
           <h2>Акции проекта</h2>
           <div class="cards">
-            <article class="card effect-card featured" data-kind="news">
+            <article class="card effect-card featured" data-kind="news" id="card-highlight">
               <span class="badge">Скоро</span>
               <h3>Сбор вторсырья в ботаническом саду</h3>
               <p>Приносите макулатуру, пластик и стекло — всё отправим на переработку.</p>
@@ -186,7 +186,44 @@
           </div>
         </section>
 
-        <!-- Декоративный блок с анимацией и паузой -->
+        <!-- ЛР9: интерактивный блок участия в акции -->
+        <section id="interactive">
+          <h2>Участие в акции</h2>
+
+          <button id="toggle9" type="button" aria-expanded="false" aria-controls="help9">План акции</button>
+          <div id="help9" hidden>
+            <p>Сбор участников — у главного входа в ботанический сад. Сначала короткий инструктаж, затем распределение по площадкам и сортировка вторсырья. В конце — общий фотоснимок и чай.</p>
+          </div>
+
+          <form id="form9">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name9">Имя участника</label>
+                <input type="text" id="name9" name="name" maxlength="40" required>
+              </div>
+
+              <div class="field">
+                <label for="place9">Площадка</label>
+                <select id="place9" name="place" required>
+                  <option value="">Выберите площадку</option>
+                  <option value="garden">Ботанический сад</option>
+                  <option value="park">Парк «Курасовщина»</option>
+                  <option value="school">Школа № 5</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="preview9" aria-live="polite"></p>
+            <p id="place-preview9" aria-live="polite"></p>
+
+            <button type="submit">Подтвердить участие</button>
+          </form>
+
+          <p id="message9" aria-live="polite"></p>
+
+          <button id="highlight9" type="button">Подсветить ближайшую акцию</button>
+        </section>
+
         <section class="motion-section">
           <h2>Жизнь проекта</h2>
           <p>Декоративный элемент оформления раздела.</p>
