@@ -8,6 +8,7 @@
     <script src="js/lab09.js" defer></script>
     <script src="js/lab10.js" defer></script>
     <script src="js/lab11.js" defer></script>
+    <script src="js/lab12.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -26,6 +27,7 @@
         <li><a href="#interactive">Интерактив</a></li>
         <li><a href="#calc10">Расчёт сбора</a></li>
         <li><a href="#types11">Типы данных</a></li>
+        <li><a href="#arrays12">Массив акций</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -254,7 +256,6 @@
           <pre id="result10" aria-live="polite"></pre>
         </section>
 
-        <!-- ЛР11: обработка строки, числа и логического значения -->
         <section id="types11">
           <h2>Данные акции</h2>
           <p>Введите название акции, план сбора в килограммах и отметьте, идёт ли набор.</p>
@@ -296,6 +297,43 @@
             </select>
           </div>
           <p id="placeName11" aria-live="polite"></p>
+        </section>
+
+        <!-- ЛР12: массив акций с добавлением, удалением, поиском и сортировкой -->
+        <section id="arrays12">
+          <h2>Массив акций</h2>
+
+          <form id="form12">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name12">Название акции</label>
+                <input type="text" id="name12" maxlength="60" required>
+              </div>
+            </div>
+            <button type="submit">Добавить</button>
+          </form>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="search12">Поиск по названию</label>
+              <input type="text" id="search12">
+            </div>
+            <div class="field">
+              <label for="index12">Удалить по индексу</label>
+              <input type="number" id="index12" min="0" step="1">
+            </div>
+          </div>
+
+          <button id="remove12" type="button">Удалить последний</button>
+          <button id="removeByIndex12" type="button">Удалить по индексу</button>
+          <button id="sort12" type="button">Сортировать по алфавиту</button>
+          <button id="resetOrder12" type="button">Вернуть исходный порядок</button>
+
+          <p id="message12" aria-live="polite"></p>
+          <ul id="list12"></ul>
+
+          <h3>Сводка по собранному материалу</h3>
+          <p id="summary12"></p>
         </section>
 
         <section class="motion-section">
