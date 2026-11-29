@@ -6,6 +6,7 @@
     <title>Экологический проект «Чистый город»</title>
     <link rel="stylesheet" href="style.css">
     <script src="js/lab09.js" defer></script>
+    <script src="js/lab10.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -22,6 +23,7 @@
         <li><a href="#join">Запись на участие</a></li>
         <li><a href="#cards">Акции проекта</a></li>
         <li><a href="#interactive">Интерактив</a></li>
+        <li><a href="#calc10">Расчёт сбора</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -186,7 +188,6 @@
           </div>
         </section>
 
-        <!-- ЛР9: интерактивный блок участия в акции -->
         <section id="interactive">
           <h2>Участие в акции</h2>
 
@@ -222,6 +223,34 @@
           <p id="message9" aria-live="polite"></p>
 
           <button id="highlight9" type="button">Подсветить ближайшую акцию</button>
+        </section>
+
+        <!-- ЛР10: форма расчёта сбора по группам -->
+        <section id="calc10">
+          <h2>Расчёт сбора</h2>
+          <p>Укажите число групп и вид вторсырья — покажем план сбора по каждой группе.</p>
+
+          <form id="form10">
+            <div class="form-grid">
+              <div class="field">
+                <label for="count10">Число групп, от 1 до 10</label>
+                <input type="number" id="count10" min="1" max="10" step="1" required>
+              </div>
+
+              <div class="field">
+                <label for="mode10">Вид вторсырья</label>
+                <select id="mode10">
+                  <option value="paper">Бумага</option>
+                  <option value="plastic">Пластик</option>
+                  <option value="metal">Металл</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit">Рассчитать</button>
+          </form>
+
+          <pre id="result10" aria-live="polite"></pre>
         </section>
 
         <section class="motion-section">
