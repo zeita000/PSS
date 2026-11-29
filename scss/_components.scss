@@ -1,0 +1,77 @@
+@use "tokens";
+@use "mixins";
+
+.card {
+  @include mixins.panel(#ffffff);
+  position: relative;
+}
+
+.card.effect-card {
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #ffffff, tokens.$surface-soft);
+  box-shadow: 0 6px 16px 0 rgb(15 23 42 / 0.15);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px 0 rgb(15 23 42 / 0.22);
+  }
+
+  a:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
+// Локальный акцент у особой карточки
+.card.special {
+  --accent: #1d4ed8;
+}
+
+.badge {
+  position: static;
+  display: inline-block;
+  background: #173e68;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.featured {
+  padding-top: 1rem;
+}
+
+// Заметка с обтеканием изображения
+.story {
+  display: flow-root;
+}
+
+.story-image {
+  float: none;
+  display: block;
+  width: min(100%, 20rem);
+  margin: 0 auto 1rem;
+}
+
+// Информационный блок в aside
+.info-panel {
+  @include mixins.panel(tokens.$surface, tokens.$space * 1.5);
+}
+
+// Графическая ссылка с фильтром
+.photo-effect img {
+  filter: grayscale(0.7);
+  transition: filter 250ms ease;
+}
+
+.photo-effect:focus-visible img {
+  filter: grayscale(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo-effect:hover img {
+    filter: grayscale(0);
+  }
+}

@@ -1,0 +1,72 @@
+@use "tokens";
+
+.intro-effect {
+  opacity: 1;
+  transform: none;
+  animation: intro-in 600ms ease-out 1 both;
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-section {
+  margin-block: 1.5rem;
+}
+
+.motion-demo {
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.motion-mark {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.35rem;
+  background: #173e68;
+  transform: none;
+  animation: marker-move 2s ease-in-out 3;
+}
+
+@keyframes marker-move {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(3rem) scale(1.15);
+  }
+}
+
+.pause-motion:checked ~ .motion-demo .motion-mark {
+  animation-play-state: paused;
+}
+
+.pause-motion:focus-visible {
+  outline: 3px solid tokens.$focus;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-effect,
+  .motion-mark {
+    animation: none;
+  }
+
+  .effect-card,
+  .photo-effect img {
+    transition: none;
+  }
+
+  .effect-card:hover,
+  .effect-card:focus-within {
+    transform: none;
+  }
+}

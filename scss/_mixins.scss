@@ -1,0 +1,15 @@
+@use "tokens";
+
+// Панель с фоном, рамкой и скруглением
+@mixin panel($bg, $pad: tokens.$space) {
+  background-color: $bg;
+  border: 1px solid tokens.$border;
+  border-radius: tokens.$radius;
+  padding: $pad;
+}
+
+// Единый видимый фокус для интерактивных элементов
+@mixin focus-ring {
+  outline: 3px solid tokens.$focus;
+  outline-offset: 2px;
+}
