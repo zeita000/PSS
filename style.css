@@ -1,0 +1,198 @@
+/* Общие настройки и переменные */
+:root {
+  --accent: #15803d;          /* зелёный акцент проекта */
+  --accent-dark: #166534;
+  --surface: #f0fdf4;
+  --space: 1rem;
+  --radius: 0.5rem;
+}
+
+/* Сброс блочной модели */
+* {
+  box-sizing: border-box;
+}
+
+/* Базовое оформление страницы */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: var(--surface);
+}
+
+/* Шапка и подвал */
+.site-header,
+footer {
+  padding: clamp(1rem, 2vw, 2rem);
+  text-align: center;
+  background-color: #dcfce7;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--accent-dark);
+}
+
+h2,
+h3 {
+  color: var(--accent);
+}
+
+/* Ссылки: состояние наведения и фокуса */
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+/* Основная область: ограничение ширины через min() и calc() */
+.layout {
+  width: min(calc(100% - 2 * var(--space)), 60rem);
+  margin: 0 auto;
+  padding: var(--space) 0;
+}
+
+/* Карточки акций */
+.card {
+  margin: var(--space) 0;
+  padding: max(1rem, 2vw);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+}
+
+/* Локальный синий акцент у особой карточки */
+.card.special {
+  --accent: #1d4ed8;
+}
+
+/* Абзацы внутри карточки — потомки */
+.card p {
+  margin-top: 0.5rem;
+}
+
+/* Только прямые абзацы карточки — полужирные */
+.card > p {
+  font-weight: bold;
+}
+
+/* Карточка с атрибутом data-kind="news" — толстая левая граница */
+[data-kind="news"] {
+  border-left-width: 6px;
+}
+
+/* Заголовок + следующий абзац */
+h3 + p {
+  font-style: italic;
+}
+
+/* Первый пункт списка */
+li:first-child {
+  font-weight: bold;
+}
+
+/* Псевдоэлемент для заметки */
+.note::before {
+  content: "Важно: ";
+  font-weight: bold;
+}
+
+/* Абзац с id */
+#intro {
+  font-size: 1.125rem;
+}
+
+/* Навигация */
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background-color: #ffffff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.08);
+  font-size: 0.95rem;
+}
+
+caption {
+  caption-side: top;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  color: var(--accent-dark);
+  background-color: #dcfce7;
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+thead th {
+  background-color: var(--accent);
+  color: #ffffff;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+th,
+td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #d1fae5;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f0fdf4;
+}
+
+tbody tr:hover {
+  background-color: #dcfce7;
+  transition: background-color 0.2s ease;
+}
+
+tbody th {
+  color: var(--accent-dark);
+  background-color: #f7fef9;
+  text-align: left;
+}
+
+tfoot th,
+tfoot td {
+  background-color: #ecfdf5;
+  font-weight: bold;
+  color: var(--accent-dark);
+  border-top: 2px solid var(--accent);
+  border-bottom: none;
+}
+
+/* На узких экранах таблица не ломает верстку */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  caption {
+    font-size: 1rem;
+  }
+}
