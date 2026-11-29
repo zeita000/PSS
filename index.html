@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="js/lab09.js" defer></script>
     <script src="js/lab10.js" defer></script>
+    <script src="js/lab11.js" defer></script>
   </head>
   <body>
     <header id="top" class="site-header">
@@ -24,6 +25,7 @@
         <li><a href="#cards">Акции проекта</a></li>
         <li><a href="#interactive">Интерактив</a></li>
         <li><a href="#calc10">Расчёт сбора</a></li>
+        <li><a href="#types11">Типы данных</a></li>
         <li><a href="about.html">О проекте</a></li>
         <li><a href="https://www.unep.org/ru" target="_blank" rel="noopener noreferrer">Программа ООН по окружающей среде</a></li>
       </ul>
@@ -225,7 +227,6 @@
           <button id="highlight9" type="button">Подсветить ближайшую акцию</button>
         </section>
 
-        <!-- ЛР10: форма расчёта сбора по группам -->
         <section id="calc10">
           <h2>Расчёт сбора</h2>
           <p>Укажите число групп и вид вторсырья — покажем план сбора по каждой группе.</p>
@@ -251,6 +252,50 @@
           </form>
 
           <pre id="result10" aria-live="polite"></pre>
+        </section>
+
+        <!-- ЛР11: обработка строки, числа и логического значения -->
+        <section id="types11">
+          <h2>Данные акции</h2>
+          <p>Введите название акции, план сбора в килограммах и отметьте, идёт ли набор.</p>
+
+          <form id="form11">
+            <div class="form-grid">
+              <div class="field">
+                <label for="title11">Название акции</label>
+                <input type="text" id="title11" maxlength="60" required>
+              </div>
+
+              <div class="field">
+                <label for="value11">План сбора, кг (от 0 до 1000)</label>
+                <input type="text" id="value11" inputmode="decimal" required>
+              </div>
+
+              <div class="field">
+                <input type="checkbox" id="active11">
+                <label for="active11">Идёт набор</label>
+              </div>
+            </div>
+
+            <button type="submit">Показать данные</button>
+          </form>
+
+          <pre id="result11" aria-live="polite"></pre>
+
+          <h3>Метки материалов</h3>
+          <p id="tags11"></p>
+
+          <h3>Площадки</h3>
+          <div class="field">
+            <label for="placeCode11">Код площадки</label>
+            <select id="placeCode11">
+              <option value="">Выберите код</option>
+              <option value="garden">garden</option>
+              <option value="park">park</option>
+              <option value="school">school</option>
+            </select>
+          </div>
+          <p id="placeName11" aria-live="polite"></p>
         </section>
 
         <section class="motion-section">
